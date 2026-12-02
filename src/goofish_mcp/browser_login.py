@@ -52,7 +52,11 @@ def login_with_browser(timeout_sec: int = 180) -> dict:
     playwright = _playwright_manager().start()
     browser = None
     try:
-        browser = playwright.chromium.launch(headless=False)
+        # Prefer installed Chrome so first-time login need not download Chromium.
+        try:
+            browser = playwright.chromium.launch(headless=False, channel="chrome")
+        except Exception:
+            browser = playwright.chromium.launch(headless=False)
         context = browser.new_context()
         page = context.new_page()
         page.goto(LOGIN_URL, wait_until="domcontentloaded")
