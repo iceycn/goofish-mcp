@@ -1,0 +1,8 @@
+{
+  "name": "goofish-mcp-bridge",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "goofish-client": "*"
+  }
+}
