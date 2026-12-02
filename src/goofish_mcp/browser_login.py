@@ -13,13 +13,13 @@ def _playwright_manager():
 LOGIN_URL = "https://www.goofish.com/login"
 POLL_INTERVAL_SEC = 2
 
-_CHALLENGE_URL_FRAGMENTS = ("captcha", "punish", "verify", "passport")
+# Do not treat normal login hosts (passport.goofish.com) as challenges.
+_CHALLENGE_URL_FRAGMENTS = ("captcha", "punish", "_____tmd_____", "x5secdata")
 _CHALLENGE_CONTENT_MARKERS = (
-    "验证码",
-    "安全验证",
     "nc-container",
-    "baxia",
+    "baxia-dialog",
     "slide verify",
+    "请完成安全验证",
 )
 
 _retained_sessions: list[tuple[object, object]] = []
