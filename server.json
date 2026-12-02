@@ -1,0 +1,16 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.iceycn/goofish-mcp",
+  "title": "Goofish",
+  "description": "Search Goofish and use the signed-in account via goofish-client.",
+  "repository": {"url": "https://github.com/iceycn/goofish-mcp", "source": "github"},
+  "version": "0.1.0",
+  "packages": [
+    {
+      "registryType": "pypi",
+      "identifier": "goofish-mcp",
+      "version": "0.1.0",
+      "transport": {"type": "stdio"}
+    }
+  ]
+}
